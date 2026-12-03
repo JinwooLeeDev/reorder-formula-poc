@@ -46,13 +46,28 @@ Spring Boot 및 추가 프레임워크, DB·Redis·외부 API·Spring AI, Contro
 
 | 파일 | 역할 |
 |---|---|
-| [build.gradle](../../build.gradle) | Java 21·JUnit 의존성, 테스트 및 결과 저장 경로 설정 |
-| [settings.gradle](../../settings.gradle) | 프로젝트 이름 |
-| [gradle-wrapper.properties](../../gradle/wrapper/gradle-wrapper.properties) | Gradle 9.9.3 배포 설정 |
-| [계산 클래스](../../src/main/java/com/newtenco/reorderformulapoc/ReorderFormulaPocApplication.java) | 소비량 집계, 근거 선택, 날짜·월평균 수요, 추가 발주량과 경고 |
-| [테스트 클래스](../../src/test/java/com/newtenco/reorderformulapoc/ReorderFormulaPocApplicationTests.java) | `검증사례()`의 동적 테스트 T01~T20, 고정 입력·수기 기대값·중간값 검증 |
-| [application.yaml](../../src/main/resources/application.yaml) | 초기 프로젝트의 이름 설정 잔존 파일. 현재 계산 로직에서 읽지 않으며 Spring 의존성도 없다. |
+| [build.gradle](https://github.com/JinwooLeeDev/reorder-formula-poc/blob/c45103494af8feaf407761fca6fbf8ffb67d2da6/build.gradle) | Java 21·JUnit 의존성, 테스트 및 결과 저장 경로 설정 |
+| [settings.gradle](https://github.com/JinwooLeeDev/reorder-formula-poc/blob/c45103494af8feaf407761fca6fbf8ffb67d2da6/settings.gradle) | 프로젝트 이름 |
+| [gradle-wrapper.properties](https://github.com/JinwooLeeDev/reorder-formula-poc/blob/c45103494af8feaf407761fca6fbf8ffb67d2da6/gradle/wrapper/gradle-wrapper.properties) | Gradle 9.9.3 배포 설정 |
+| [계산 클래스](https://github.com/JinwooLeeDev/reorder-formula-poc/blob/c45103494af8feaf407761fca6fbf8ffb67d2da6/src/main/java/com/newtenco/reorderformulapoc/ReorderFormulaPocApplication.java) | 소비량 집계, 근거 선택, 날짜·월평균 수요, 추가 발주량과 경고 |
+| [테스트 클래스](https://github.com/JinwooLeeDev/reorder-formula-poc/blob/c45103494af8feaf407761fca6fbf8ffb67d2da6/src/test/java/com/newtenco/reorderformulapoc/ReorderFormulaPocApplicationTests.java) | `검증사례()`의 동적 테스트 T01~T20, 고정 입력·수기 기대값·중간값 검증 |
+| [application.yaml](https://github.com/JinwooLeeDev/reorder-formula-poc/blob/c45103494af8feaf407761fca6fbf8ffb67d2da6/src/main/resources/application.yaml) | 초기 프로젝트의 이름 설정 잔존 파일. 현재 계산 로직에서 읽지 않으며 Spring 의존성도 없다. |
 | `verification-results/` | 기존 JUnit XML·HTML, 성공 실행 로그 및 최초 컴파일 실패 로그 |
+
+### 2.3. GitHub 저장소 및 검증 기준 커밋
+
+| 항목 | 저장소 정보 |
+|---|---|
+| 저장소 | [JinwooLeeDev/reorder-formula-poc](https://github.com/JinwooLeeDev/reorder-formula-poc) |
+| 공개 범위 | 비공개 |
+| 기본 브랜치 | main |
+| 코드·검증 증빙 고정 커밋 SHA | c45103494af8feaf407761fca6fbf8ffb67d2da6 |
+| 검증 기준 커밋 | [소스·증빙·최초 보고서 보존 커밋](https://github.com/JinwooLeeDev/reorder-formula-poc/commit/c45103494af8feaf407761fca6fbf8ffb67d2da6) |
+| 저장소의 최신 보고서 | [최종 보고서](https://github.com/JinwooLeeDev/reorder-formula-poc/blob/main/docs/technical-validation/reorder-formula.md) |
+
+이 절의 SHA는 계산 소스와 기존 검증 증빙을 고정한 기준 커밋이다. 저장소 정보와 링크 수정은 그 다음 보고서 전용 커밋으로 보존한다. 보고서 자신을 포함하는 커밋의 SHA를 같은 문서에 미리 적을 수 없으므로, 푸시를 마친 최종 SHA는 원격 main과 로컬 HEAD의 일치 여부로 확인하고 작업 완료 응답에 별도로 제공한다.
+
+기존 상대경로 링크는 GitHub에서 동일한 코드·증빙을 확인할 수 있도록 위 기준 커밋의 고정 링크로 변경했다. 비공개 저장소 접근 권한이 필요하다. HTML 증빙 링크는 GitHub 파일 화면을 열며, 보고서 화면을 보려면 저장소를 내려받아 verification-results/html/index.html을 브라우저에서 연다. 로그가 GitHub에서 바이너리로 표시되면 원본 파일을 내려받아 해당 인코딩으로 읽는다.
 
 ## 3. 발주 추천 수식 및 계산 순서
 
@@ -381,6 +396,13 @@ JUnit XML의 실행 시각은 `2026-12-03T03:09:03.828Z`이며 한국 시간으�
 
 재현이 필요한 시점에 JDK 21을 설치하고 `JAVA_HOME` 및 실행 경로를 설정한다. 저장소 루트의 Gradle Wrapper를 사용한다. Gradle 9.9.3 배포본과 Maven Central의 JUnit 의존성이 캐시에 없으면 다운로드 가능한 네트워크 환경이 필요하다. 서버·DB·환경 비밀값은 필요하지 않다.
 
+비공개 저장소에 접근 가능한 GitHub 계정으로 인증한 뒤 프로젝트를 내려받는다.
+
+```powershell
+gh repo clone JinwooLeeDev/reorder-formula-poc
+cd reorder-formula-poc
+```
+
 기존 검증의 테스트 명령은 다음과 같다.
 
 ```powershell
@@ -403,12 +425,12 @@ JUnit XML의 실행 시각은 `2026-12-03T03:09:03.828Z`이며 한국 시간으�
 
 | 기존 자료 | 확인 내용 |
 |---|---|
-| [테스트 클래스](../../src/test/java/com/newtenco/reorderformulapoc/ReorderFormulaPocApplicationTests.java) | T01~T20 실제 고정 입력, 수기 기대값, 검증 항목, 출력 방식 |
-| [HTML 결과](../../verification-results/html/index.html) | 20개 사례 요약, 개별 사례 탐색, 성공 여부 |
-| [성공 실행 로그](../../verification-results/gradle-test.log) | Gradle 작업 결과, 사례별 입력·수기 계산·기대값·실제 중간값·PASS, 빌드 성공 |
-| [JUnit XML](../../verification-results/junit/TEST-com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests.xml) | 테스트 20·실패 0·오류 0·건너뜀 0, 개별 사례 이름, 표준 출력 전체 |
-| [최초 컴파일 실패 로그](../../verification-results/compile-failure.log) | `Order` 이름 충돌, 발생 위치 및 컴파일 실패 경위 |
-| [계산 클래스](../../src/main/java/com/newtenco/reorderformulapoc/ReorderFormulaPocApplication.java) | 수식, 필터와 분기, 반환값, PoC 가정 |
+| [테스트 클래스](https://github.com/JinwooLeeDev/reorder-formula-poc/blob/c45103494af8feaf407761fca6fbf8ffb67d2da6/src/test/java/com/newtenco/reorderformulapoc/ReorderFormulaPocApplicationTests.java) | T01~T20 실제 고정 입력, 수기 기대값, 검증 항목, 출력 방식 |
+| [HTML 결과](https://github.com/JinwooLeeDev/reorder-formula-poc/blob/c45103494af8feaf407761fca6fbf8ffb67d2da6/verification-results/html/index.html) | 20개 사례 요약, 개별 사례 탐색, 성공 여부 |
+| [성공 실행 로그](https://github.com/JinwooLeeDev/reorder-formula-poc/blob/c45103494af8feaf407761fca6fbf8ffb67d2da6/verification-results/gradle-test.log) | Gradle 작업 결과, 사례별 입력·수기 계산·기대값·실제 중간값·PASS, 빌드 성공 |
+| [JUnit XML](https://github.com/JinwooLeeDev/reorder-formula-poc/blob/c45103494af8feaf407761fca6fbf8ffb67d2da6/verification-results/junit/TEST-com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests.xml) | 테스트 20·실패 0·오류 0·건너뜀 0, 개별 사례 이름, 표준 출력 전체 |
+| [최초 컴파일 실패 로그](https://github.com/JinwooLeeDev/reorder-formula-poc/blob/c45103494af8feaf407761fca6fbf8ffb67d2da6/verification-results/compile-failure.log) | `Order` 이름 충돌, 발생 위치 및 컴파일 실패 경위 |
+| [계산 클래스](https://github.com/JinwooLeeDev/reorder-formula-poc/blob/c45103494af8feaf407761fca6fbf8ffb67d2da6/src/main/java/com/newtenco/reorderformulapoc/ReorderFormulaPocApplication.java) | 수식, 필터와 분기, 반환값, PoC 가정 |
 
 로그는 기존 Windows PowerShell 출력 저장 방식의 UTF-16 계열이고, 소스와 JUnit XML·HTML은 UTF-8이다. 문자가 깨지면 파일에 맞는 인코딩으로 읽는다. 원본 파일은 보고서 작성 중 변경하지 않았다.
 
