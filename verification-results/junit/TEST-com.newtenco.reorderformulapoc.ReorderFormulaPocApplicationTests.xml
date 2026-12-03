@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-03T03:09:03.828Z" hostname="LAPTOP-1MKNILIU" time="0.137">
+  <properties/>
+  <testcase name="T01 실입고 9회는 상권 사용" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.022"/>
+  <testcase name="T02 관측 6일은 상권 사용" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.001"/>
+  <testcase name="T03 매장 이력 경계값" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.001"/>
+  <testcase name="T04 산출 불가와 상권 비교 조건" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.008"/>
+  <testcase name="T05 공휴일 우선 분류" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.003"/>
+  <testcase name="T06 유형·시즌·요일 및 시즌 변경" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.005"/>
+  <testcase name="T07 표본 1일은 전체 평균" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.002"/>
+  <testcase name="T08 공휴일 2일은 요일 무관 평균" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.001"/>
+  <testcase name="T09 확인된 0과 누락 구분" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.007"/>
+  <testcase name="T10 집계 범위·정정·마감 해제·품목 소비 유형" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.021"/>
+  <testcase name="T11 월평균 템플릿 독립 계산" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.005"/>
+  <testcase name="T12 다음 달 전체와 입고일 포함 커버량 구분" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.002"/>
+  <testcase name="T13 미입고 제외" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.001"/>
+  <testcase name="T14 안전재고 반영" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.001"/>
+  <testcase name="T15 추가 필요량 0과 음수 제한" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.002"/>
+  <testcase name="T16 양수 필요량 최소주문 미만" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.001"/>
+  <testcase name="T17 설계서 사례와 최소주문 비배수" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.002"/>
+  <testcase name="T18 정확한 발주단위 및 무반올림 경계" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.004"/>
+  <testcase name="T19 입고 전 품절 경고와 0 제한" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.004"/>
+  <testcase name="T20 올림 후 폐기 위험과 경계" classname="com.newtenco.reorderformulapoc.ReorderFormulaPocApplicationTests" time="0.002"/>
+  <system-out><![CDATA[
+T01 실입고 9회는 상권 사용
+고정 입력: 실입고 9회, 관측 7일, 상권 8팩/일; 미입고·타점포·타품목·중복 입고ID 포함
+수기 계산: 9<10 → 상권
+근거 | 기대값=MARKET | 실제값=MARKET
+상권 일평균 | 수기 기대값=8 | 실제값(정확한 분수)=8/1
+T01 PASS
+
+T02 관측 6일은 상권 사용
+고정 입력: 실입고 10회, 관측 6일, 비교 가능한 상권 8팩/일
+수기 계산: 6<7 → 상권
+근거 | 기대값=MARKET | 실제값=MARKET
+T02 PASS
+
+T03 매장 이력 경계값
+고정 입력: 실입고 10회, 관측 7일
+수기 계산: 10≥10 및 7≥7 → 매장
+근거 | 기대값=STORE | 실제값=STORE
+T03 PASS
+
+T04 산출 불가와 상권 비교 조건
+고정 입력: 실입고 9회, 관측 6일; 상권 없음 또는 지역·매출·규모·품목·단위 중 하나 불일치
+수기 계산: 모두 산출 불가, 수량은 0이 아닌 없음
+근거 | 기대값=UNAVAILABLE | 실제값=UNAVAILABLE
+기간 수량 | 기대값=null | 실제값=null
+산출 불가 이유=매장 이력 부족 및 비교 가능한 상권 참고량 없음
+근거 | 기대값=UNAVAILABLE | 실제값=UNAVAILABLE
+기간 수량 | 기대값=null | 실제값=null
+산출 불가 이유=매장 이력 부족 및 비교 가능한 상권 참고량 없음
+근거 | 기대값=UNAVAILABLE | 실제값=UNAVAILABLE
+기간 수량 | 기대값=null | 실제값=null
+산출 불가 이유=매장 이력 부족 및 비교 가능한 상권 참고량 없음
+근거 | 기대값=UNAVAILABLE | 실제값=UNAVAILABLE
+기간 수량 | 기대값=null | 실제값=null
+산출 불가 이유=매장 이력 부족 및 비교 가능한 상권 참고량 없음
+근거 | 기대값=UNAVAILABLE | 실제값=UNAVAILABLE
+기간 수량 | 기대값=null | 실제값=null
+산출 불가 이유=매장 이력 부족 및 비교 가능한 상권 참고량 없음
+근거 | 기대값=UNAVAILABLE | 실제값=UNAVAILABLE
+기간 수량 | 기대값=null | 실제값=null
+산출 불가 이유=매장 이력 부족 및 비교 가능한 상권 참고량 없음
+T04 PASS
+
+T05 공휴일 우선 분류
+고정 입력: 2026-05-02 토요일 공휴일, 05-03 일요일, 05-04 월요일
+수기 계산: 공휴일, 주말, 평일 각각 단일 유형
+토요일 공휴일 | 기대값=HOLIDAY | 실제값=HOLIDAY
+일요일 | 기대값=WEEKEND | 실제값=WEEKEND
+월요일 | 기대값=WEEKDAY | 실제값=WEEKDAY
+T05 PASS
+
+T06 유형·시즌·요일 및 시즌 변경
+고정 입력: 표본 03-02 월=4,03-09 월=8,03-03 화=90,06-01 월=100; 목표03-16 및06-15
+수기 계산: 봄 월요일=(4+8)/2=6; 여름을 봄으로 변경시=(4+8+100)/3=112/3
+일치 일수 | 기대값=2 | 실제값=2
+봄 월요일 | 수기 기대값=6 | 실제값(정확한 분수)=12/2
+변경 후 일수 | 기대값=3 | 실제값=3
+변경 후 평균 | 수기 기대값=112/3 | 실제값(정확한 분수)=112/3
+겨울 1월 | 기대값=WINTER | 실제값=WINTER
+가을 | 기대값=AUTUMN | 실제값=AUTUMN
+T06 PASS
+
+T07 표본 1일은 전체 평균
+고정 입력: 03-02 월=4,03-03 화=10,03-04 수=16; 목표03-09 월
+수기 계산: 일치 1일; 전체(4+10+16)/3=10
+일치 일수 | 기대값=1 | 실제값=1
+전체 평균 대체 | 기대값=true | 실제값=true
+예상량 | 수기 기대값=10 | 실제값(정확한 분수)=30/3
+T07 PASS
+
+T08 공휴일 2일은 요일 무관 평균
+고정 입력: 05-02 토 공휴일=6,05-05 화 공휴일=10,05-03 일=99; 목표05-09 공휴일
+수기 계산: 공휴일만 (6+10)/2=8
+일치 일수 | 기대값=2 | 실제값=2
+전체 평균 대체 | 기대값=false | 실제값=false
+예상량 | 수기 기대값=8 | 실제값(정확한 분수)=16/2
+T08 PASS
+
+T09 확인된 0과 누락 구분
+고정 입력: 05-01 마감 0,05-02 누락,05-03 직접 소비 6; 05-04 한국 현재일
+수기 계산: 관측 2일, 총6, 전체평균3
+관측 날짜 | 기대값=[2026-05-01, 2026-05-03] | 실제값=[2026-05-01, 2026-05-03]
+확인된 0 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+전체 평균 | 수기 기대값=3 | 실제값(정확한 분수)=6/2
+T09 PASS
+
+T10 집계 범위·정정·마감 해제·품목 소비 유형
+고정 입력: 참조05-02~08, 등록05-03, 현재 한국05-08; 상세 고정 기록은 출력 참조
+수기 계산: 최종 직접 소비:05-03=7,05-05=0; 판매형은05-03=50,05-05=0
+고정 원본 기록=[Movement[id=참조전, store=점포A, item=품목A, originalDate=2026-05-01, kind=DIRECT_CONSUMPTION, quantity=100, revision=1, valid=true], Movement[id=등록전, store=점포A, item=품목A, originalDate=2026-05-02, kind=DIRECT_CONSUMPTION, quantity=100, revision=1, valid=true], Movement[id=수정, store=점포A, item=품목A, originalDate=2026-05-03, kind=DIRECT_CONSUMPTION, quantity=7, revision=2, valid=true], Movement[id=수정, store=점포A, item=품목A, originalDate=2026-05-03, kind=DIRECT_CONSUMPTION, quantity=70, revision=1, valid=true], Movement[id=취소, store=점포A, item=품목A, originalDate=2026-05-04, kind=DIRECT_CONSUMPTION, quantity=9, revision=1, valid=true], Movement[id=취소, store=점포A, item=품목A, originalDate=2026-05-04, kind=DIRECT_CONSUMPTION, quantity=9, revision=2, valid=false], Movement[id=판매, store=점포A, item=품목A, originalDate=2026-05-03, kind=SALE, quantity=50, revision=1, valid=true], Movement[id=입고, store=점포A, item=품목A, originalDate=2026-05-03, kind=RECEIPT, quantity=100, revision=1, valid=true], Movement[id=조정, store=점포A, item=품목A, originalDate=2026-05-03, kind=ADJUSTMENT, quantity=100, revision=1, valid=true], Movement[id=이동, store=점포A, item=품목A, originalDate=2026-05-03, kind=TRANSFER, quantity=100, revision=1, valid=true], Movement[id=오늘, store=점포A, item=품목A, originalDate=2026-05-08, kind=DIRECT_CONSUMPTION, quantity=100, revision=1, valid=true], Movement[id=타점포, store=점포B, item=품목A, originalDate=2026-05-03, kind=DIRECT_CONSUMPTION, quantity=100, revision=1, valid=true], Movement[id=타품목, store=점포A, item=품목B, originalDate=2026-05-03, kind=DIRECT_CONSUMPTION, quantity=100, revision=1, valid=true]]; 최종 마감 상태={2026-05-06=false, 2026-05-05=true, 2026-05-04=false}; 기준시각=2026-05-07T15:00Z
+판매차감=false 관측 날짜 | 기대값=[2026-05-03, 2026-05-05] | 실제값=[2026-05-03, 2026-05-05]
+최종 원본일 소모량 | 수기 기대값=7 | 실제값(정확한 분수)=7/1
+마감 0 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+판매차감=true 관측 날짜 | 기대값=[2026-05-03, 2026-05-05] | 실제값=[2026-05-03, 2026-05-05]
+최종 원본일 소모량 | 수기 기대값=50 | 실제값(정확한 분수)=50/1
+마감 0 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+T10 PASS
+
+T11 월평균 템플릿 독립 계산
+고정 입력: 2024-02 관측10,20; 03 관측3,6,9; 커버4일
+수기 계산: 2월30/2=15,×29=435;3월18/3=6,×31=186;평균310.5;평균일수30;일10.35;커버41.4
+2월 합계 | 수기 기대값=30 | 실제값(정확한 분수)=30/1
+2월 관측수 | 기대값=2 | 실제값=2
+2월 일평균 | 수기 기대값=15 | 실제값(정확한 분수)=30/2
+2월 환산 | 수기 기대값=435 | 실제값(정확한 분수)=870/2
+3월 합계 | 수기 기대값=18 | 실제값(정확한 분수)=18/1
+3월 관측수 | 기대값=3 | 실제값=3
+3월 일평균 | 수기 기대값=6 | 실제값(정확한 분수)=18/3
+3월 환산 | 수기 기대값=186 | 실제값(정확한 분수)=558/3
+월환산 평균 | 수기 기대값=310.5 | 실제값(정확한 분수)=3726/12
+평균 일수 | 수기 기대값=30 | 실제값(정확한 분수)=60/2
+일 기준값 | 수기 기대값=10.35 | 실제값(정확한 분수)=3726/360
+커버량 | 수기 기대값=41.4 | 실제값(정확한 분수)=14904/360
+T11 PASS
+
+T12 다음 달 전체와 입고일 포함 커버량 구분
+고정 입력: 현재2026-04-29, 상권5/일, 입고05-02, 커버3일, 소비가능2일
+수기 계산: 5월31×5=155;05-02~04=15;04-29~05-01=15;유통기간05-02~03=10
+다음 달 | 수기 기대값=155 | 실제값(정확한 분수)=155/1
+커버 소모량 | 수기 기대값=15 | 실제값(정확한 분수)=15/1
+입고 전 소모량 | 수기 기대값=15 | 실제값(정확한 분수)=15/1
+유통기간 소모량 | 수기 기대값=10 | 실제값(정확한 분수)=10/1
+매장 날짜별 합산(월3+화16/3) | 수기 기대값=25/3 | 실제값(정확한 분수)=50/6
+T12 PASS
+
+T13 미입고 제외
+고정 입력: 현재20, 미입고100, 입고 전6, 기간20, 안전0, 최소1, 단위1, 유통100
+수기 계산: 가용14;추가6;권장6
+입고일 제한 전 가용재고 | 수기 기대값=14 | 실제값(정확한 분수)=14/1
+입고일 시작 가용재고 | 수기 기대값=14 | 실제값(정확한 분수)=14/1
+제한 전 추가 필요량 | 수기 기대값=6 | 실제값(정확한 분수)=6/1
+추가 필요량 | 수기 기대값=6 | 실제값(정확한 분수)=6/1
+권장 추가 발주량 | 수기 기대값=6 | 실제값(정확한 분수)=6/1
+품절 경고 | 기대값=false | 실제값=false
+폐기 위험 경고 | 기대값=false | 실제값=false
+T13 PASS
+
+T14 안전재고 반영
+고정 입력: 현재10, 미입고0, 입고 전0, 기간10, 안전3, 최소1, 단위1, 유통100
+수기 계산: 추가10+3-10=3
+입고일 제한 전 가용재고 | 수기 기대값=10 | 실제값(정확한 분수)=10/1
+입고일 시작 가용재고 | 수기 기대값=10 | 실제값(정확한 분수)=10/1
+제한 전 추가 필요량 | 수기 기대값=3 | 실제값(정확한 분수)=3/1
+추가 필요량 | 수기 기대값=3 | 실제값(정확한 분수)=3/1
+권장 추가 발주량 | 수기 기대값=3 | 실제값(정확한 분수)=3/1
+품절 경고 | 기대값=false | 실제값=false
+폐기 위험 경고 | 기대값=false | 실제값=false
+T14 PASS
+
+T15 추가 필요량 0과 음수 제한
+고정 입력: 기간8, 안전2, 현재10 또는11; 미입고0, 입고 전0, 최소12, 단위12, 유통100
+수기 계산: 현재10→0;현재11→-1을0으로 제한;최소주문 적용 안함
+입고일 제한 전 가용재고 | 수기 기대값=10 | 실제값(정확한 분수)=10/1
+입고일 시작 가용재고 | 수기 기대값=10 | 실제값(정확한 분수)=10/1
+제한 전 추가 필요량 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+추가 필요량 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+권장 추가 발주량 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+품절 경고 | 기대값=false | 실제값=false
+폐기 위험 경고 | 기대값=false | 실제값=false
+입고일 제한 전 가용재고 | 수기 기대값=11 | 실제값(정확한 분수)=11/1
+입고일 시작 가용재고 | 수기 기대값=11 | 실제값(정확한 분수)=11/1
+제한 전 추가 필요량 | 수기 기대값=-1 | 실제값(정확한 분수)=-1/1
+추가 필요량 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+권장 추가 발주량 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+품절 경고 | 기대값=false | 실제값=false
+폐기 위험 경고 | 기대값=false | 실제값=false
+T15 PASS
+
+T16 양수 필요량 최소주문 미만
+고정 입력: 현재0, 미입고0, 입고 전0, 기간3, 안전0, 최소10, 단위5, 유통100
+수기 계산: 추가3;MAX(3,10)=10;권장10
+입고일 제한 전 가용재고 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+입고일 시작 가용재고 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+제한 전 추가 필요량 | 수기 기대값=3 | 실제값(정확한 분수)=3/1
+추가 필요량 | 수기 기대값=3 | 실제값(정확한 분수)=3/1
+권장 추가 발주량 | 수기 기대값=10 | 실제값(정확한 분수)=10/1
+품절 경고 | 기대값=false | 실제값=false
+폐기 위험 경고 | 기대값=false | 실제값=false
+T16 PASS
+
+T17 설계서 사례와 최소주문 비배수
+고정 입력: 일5, 커버3, 안전2, 가용2, 최소1, 단위12, 유통100; 별도 필요1 최소13 단위12
+수기 계산: 5×3+2-2=15;ceil(15/12)×12=24;ceil(13/12)×12=24
+기간 소모량 | 수기 기대값=15 | 실제값(정확한 분수)=15/1
+입고일 제한 전 가용재고 | 수기 기대값=2 | 실제값(정확한 분수)=2/1
+입고일 시작 가용재고 | 수기 기대값=2 | 실제값(정확한 분수)=2/1
+제한 전 추가 필요량 | 수기 기대값=15 | 실제값(정확한 분수)=15/1
+추가 필요량 | 수기 기대값=15 | 실제값(정확한 분수)=15/1
+권장 추가 발주량 | 수기 기대값=24 | 실제값(정확한 분수)=24/1
+품절 경고 | 기대값=false | 실제값=false
+폐기 위험 경고 | 기대값=false | 실제값=false
+입고일 제한 전 가용재고 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+입고일 시작 가용재고 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+제한 전 추가 필요량 | 수기 기대값=1 | 실제값(정확한 분수)=1/1
+추가 필요량 | 수기 기대값=1 | 실제값(정확한 분수)=1/1
+권장 추가 발주량 | 수기 기대값=24 | 실제값(정확한 분수)=24/1
+품절 경고 | 기대값=false | 실제값=false
+폐기 위험 경고 | 기대값=false | 실제값=false
+T17 PASS
+
+T18 정확한 발주단위 및 무반올림 경계
+고정 입력: 현재0, 미입고0, 입고 전0, 안전0, 최소1, 단위12, 유통100; 필요12 및12.000000000000000000000000000000000001
+수기 계산: 정확히12→12;12보다 극소량 큼→24
+입고일 제한 전 가용재고 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+입고일 시작 가용재고 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+제한 전 추가 필요량 | 수기 기대값=12 | 실제값(정확한 분수)=12/1
+추가 필요량 | 수기 기대값=12 | 실제값(정확한 분수)=12/1
+권장 추가 발주량 | 수기 기대값=12 | 실제값(정확한 분수)=12/1
+품절 경고 | 기대값=false | 실제값=false
+폐기 위험 경고 | 기대값=false | 실제값=false
+극소 초과 권장량 | 수기 기대값=24 | 실제값(정확한 분수)=24/1
+무한소수 합산 보존 | 수기 기대값=1 | 실제값(정확한 분수)=27/27
+T18 PASS
+
+T19 입고 전 품절 경고와 0 제한
+고정 입력: 현재4, 미입고99, 입고 전6, 기간5, 안전1, 최소1, 단위1, 유통100; 별도 현재6 경계
+수기 계산: 4-6=-2→0,품절;추가6;현재6이면0이나 품절 경고 없음
+입고일 제한 전 가용재고 | 수기 기대값=-2 | 실제값(정확한 분수)=-2/1
+입고일 시작 가용재고 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+제한 전 추가 필요량 | 수기 기대값=6 | 실제값(정확한 분수)=6/1
+추가 필요량 | 수기 기대값=6 | 실제값(정확한 분수)=6/1
+권장 추가 발주량 | 수기 기대값=6 | 실제값(정확한 분수)=6/1
+품절 경고 | 기대값=true | 실제값=true
+폐기 위험 경고 | 기대값=false | 실제값=false
+입고일 제한 전 가용재고 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+입고일 시작 가용재고 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+제한 전 추가 필요량 | 수기 기대값=6 | 실제값(정확한 분수)=6/1
+추가 필요량 | 수기 기대값=6 | 실제값(정확한 분수)=6/1
+권장 추가 발주량 | 수기 기대값=6 | 실제값(정확한 분수)=6/1
+품절 경고 | 기대값=false | 실제값=false
+폐기 위험 경고 | 기대값=false | 실제값=false
+T19 PASS
+
+T20 올림 후 폐기 위험과 경계
+고정 입력: 현재0, 미입고0, 입고 전0, 기간13, 안전0, 최소1, 단위12, 유통 예상20 또는24
+수기 계산: 권장24;24>20 경고,24=24 경고없음;수량 유지
+입고일 제한 전 가용재고 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+입고일 시작 가용재고 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+제한 전 추가 필요량 | 수기 기대값=13 | 실제값(정확한 분수)=13/1
+추가 필요량 | 수기 기대값=13 | 실제값(정확한 분수)=13/1
+권장 추가 발주량 | 수기 기대값=24 | 실제값(정확한 분수)=24/1
+품절 경고 | 기대값=false | 실제값=false
+폐기 위험 경고 | 기대값=true | 실제값=true
+입고일 제한 전 가용재고 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+입고일 시작 가용재고 | 수기 기대값=0 | 실제값(정확한 분수)=0/1
+제한 전 추가 필요량 | 수기 기대값=13 | 실제값(정확한 분수)=13/1
+추가 필요량 | 수기 기대값=13 | 실제값(정확한 분수)=13/1
+권장 추가 발주량 | 수기 기대값=24 | 실제값(정확한 분수)=24/1
+품절 경고 | 기대값=false | 실제값=false
+폐기 위험 경고 | 기대값=false | 실제값=false
+T20 PASS
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
